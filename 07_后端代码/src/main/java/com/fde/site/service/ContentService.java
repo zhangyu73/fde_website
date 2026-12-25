@@ -143,8 +143,8 @@ public class ContentService {
         p.put("stages", stages);
 
         Map<String, Object> contact = new LinkedHashMap<>();
-        contact.put("email", "fde@example.com");
-        contact.put("phone", "138-0000-0000");
+        contact.put("email", "fde_delivery@163.com");
+        contact.put("phone", "");
         contact.put("wechat", "FDE_Delivery");
         contact.put("location", "中国 · 华东");
         p.put("contact", contact);

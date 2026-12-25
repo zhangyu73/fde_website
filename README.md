@@ -79,27 +79,28 @@
 
 ## 二、设计规范
 
-设计系统统一收敛在 [main.css](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/assets/main.css)，风格为 **暗色科技风（Dark Tech）**。
+设计系统统一收敛在 [main.css](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/assets/main.css)，风格为 **淡蓝色科技风（Light Blue Tech）**：以淡蓝底 + 白色卡片为主，蓝色作为唯一主强调色。
 
 ### 2.1 色彩令牌
 
 | 令牌 | 值 | 用途 |
 |---|---|---|
-| `--bg-primary` | `#080c16` | 页面底色 |
-| `--bg-secondary` | `#0d1424` | 次级区块 |
-| `--bg-card` | `#131c30` | 卡片底色 |
-| `--bg-card-hover` | `#1a2640` | 卡片悬停 |
-| `--border-color` | `#22304a` | 默认边框 |
-| `--border-glow` | `rgba(6,182,212,.4)` | 悬停发光边框 |
-| `--text-primary` | `#eaf0f9` | 主文字 |
-| `--text-secondary` | `#93a3bd` | 次文字 |
-| `--text-muted` | `#5c6b85` | 弱化文字 |
-| `--accent-blue` | `#3b82f6` | 主强调 |
-| `--accent-cyan` | `#06b6d4` | 次强调 / 交互高亮 |
-| `--accent-green` | `#10b981` | 成功 / 已落地 |
-| `--accent-amber` | `#f59e0b` | 警示 |
-| `--accent-purple` | `#8b5cf6` | 辅助区分 |
-| `--accent-red` | `#ef4444` | 错误 |
+| `--bg-primary` | `#eef5fd` | 页面底色（淡蓝） |
+| `--bg-secondary` | `#f7fbff` | 次级区块 |
+| `--bg-card` | `#ffffff` | 卡片底色（白） |
+| `--bg-card-hover` | `#f6faff` | 卡片悬停 |
+| `--bg-elevated` | `#ffffff` | 浮层 |
+| `--border-color` | `#d7e5f6` | 默认边框（浅蓝灰） |
+| `--border-glow` | `rgba(37,99,235,.35)` | 悬停强调边框 |
+| `--text-primary` | `#16233d` | 主文字（深蓝黑） |
+| `--text-secondary` | `#47607f` | 次文字 |
+| `--text-muted` | `#7c8fa8` | 弱化文字 |
+| `--accent-blue` | `#2563eb` | 主强调 |
+| `--accent-cyan` | `#0369a1` | 次强调 / 交互高亮 |
+| `--accent-green` | `#059669` | 成功 / 已落地 |
+| `--accent-amber` | `#d97706` | 警示 |
+| `--accent-purple` | `#7c3aed` | 辅助区分 |
+| `--accent-red` | `#dc2626` | 错误 |
 
 渐变：`--gradient-main`（蓝→青）、`--gradient-cyan`（青→绿）、`--gradient-warm`（橙→红）、`--gradient-purple`（紫→蓝）。标题高亮统一使用 `--gradient-main` 文字渐变。
 
@@ -127,13 +128,13 @@
 - 统一缓动：`cubic-bezier(0.22, 1, 0.36, 1)`，卡片过渡 `0.3s`，按钮 `0.25s`。
 - 内置关键帧：`fadeInUp`（入场）、`floatY`（浮动）、`glowPulse`（呼吸光）、`shimmer`（流光）。
 - 滚动显现：全局指令 `v-reveal`（`IntersectionObserver`，`threshold: 0.12`），元素进入视口淡入上移，触发后自动 `unobserve`。
-- 滚动条：宽高 `4px`，透明轨道，青色半透明滑块（`rgba(6,182,212,.3)`），悬停加深至 `.6`。
+- 滚动条：宽高 `4px`，透明轨道，蓝色半透明滑块（`rgba(37,99,235,.28)`），悬停加深至 `.55`。
 - 页面滚动：`scroll-behavior: smooth`，路由跳转回到顶部。
 
 ### 2.5 背景与响应式
 
-- 背景使用三层固定径向光晕（蓝 12% 左上 / 青 88% 顶部 / 紫底部）叠加主底色，层级 `z-index: -1`，不拦截鼠标事件。
-- 断点：`1024px`（平板，收敛容器与字号）、`768px`（移动端，进一步压缩留白与标题）。
+- 背景为淡蓝渐变底 + 三层固定径向光晕（蓝 10% 左上 / 天蓝 90% 顶部 / 紫 6% 底部），层级 `z-index: -1`，不拦截鼠标事件。
+- 断点：`1024px`（平板，收敛容器与字号）、`768px`（移动端，进一步压缩留白与标题）；顶栏导航在 `900px` 以下折叠为汉堡菜单。
 
 ---
 
@@ -172,7 +173,8 @@ FDE服务个人网站/
         ├── App.vue
         ├── router/index.js          # 4 路由 + 标题联动 + 滚动置顶
         ├── api/{request.js, index.js}
-        ├── assets/main.css          # 暗色科技风设计系统
+        ├── assets/main.css          # 淡蓝色科技风设计系统
+        ├── assets/wechat-qr.jpg     # 微信二维码素材
         ├── data/fallback.js         # 兜底数据
         ├── layouts/PublicLayout.vue  # 顶栏导航 + 页脚
         └── views/{Home, Services, Cases, About}.vue
@@ -185,7 +187,9 @@ FDE服务个人网站/
 | `/` | `views/Home.vue` | Hero + FDE 五阶段链路 + 三大服务概览 + 统计指标 + CTA |
 | `/services` | `views/Services.vue` | 三大服务板块 + 锚点导航 + 子项能力卡片 |
 | `/cases` | `views/Cases.vue` | 行业目录（大类 → 细分行业）+ 点亮式场景卡片 + 详情弹窗 + 点亮率 |
-| `/about` | `views/About.vue` | 品牌介绍 + 服务链路时间轴 + 选择理由 + 联系方式 |
+| `/about` | `views/About.vue` | 品牌介绍 + 服务链路时间轴 + 选择理由 + 联系方式（仅邮箱 / 微信 / 所在地，不展示电话） |
+
+> 顶栏右上角「联系我们」不是页面跳转，而是打开微信二维码弹窗（`900px` 以下折叠进汉堡菜单），二维码素材见 `src/assets/wechat-qr.jpg`。
 
 ### 3.3 关键文件索引
 
@@ -197,6 +201,8 @@ FDE服务个人网站/
 | 请求实例与解包 | [08_前端代码/src/api/request.js](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/api/request.js) |
 | 接口清单 | [08_前端代码/src/api/index.js](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/api/index.js) |
 | 兜底数据 | [08_前端代码/src/data/fallback.js](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/data/fallback.js) |
+| 顶栏 / 页脚 / 二维码弹窗 | [08_前端代码/src/layouts/PublicLayout.vue](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/layouts/PublicLayout.vue) |
+| 微信二维码素材 | [08_前端代码/src/assets/wechat-qr.jpg](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/08_%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81/src/assets/wechat-qr.jpg) |
 | 后端内容聚合 | [ContentService.java](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/07_%E5%90%8E%E7%AB%AF%E4%BB%A3%E7%A0%81/src/main/java/com/fde/site/service/ContentService.java) |
 | 接口控制器 | [ContentController.java](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/07_%E5%90%8E%E7%AB%AF%E4%BB%A3%E7%A0%81/src/main/java/com/fde/site/controller/ContentController.java) |
 | 数据库初始化 | [init_fde_site.sql](file:///e:/01%E3%80%81%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C/SME_MOM_Project/%E6%8A%80%E6%9C%AF%E9%83%A8/%E4%BA%A7%E5%93%81/FDE%E6%9C%8D%E5%8A%A1%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/07_%E5%90%8E%E7%AB%AF%E4%BB%A3%E7%A0%81/src/main/resources/sql/init_fde_site.sql) |
@@ -251,3 +257,4 @@ npm run build      # 产物输出至 08_前端代码/dist
 |---|---|---|---|
 | V1.0 | 2026-12-24 | 初始 | 建立 FDE 个人品牌站：4 个页面、暗色科技风设计系统、三大服务板块、行业两级案例场景墙（点亮效果）、Spring Boot 内容接口 + MySQL 初始化脚本、前端兜底数据 |
 | V1.1 | 2026-12-25 | 文档 / 交付 | 补充 README（技术规范、设计规范、代码路径）；站点静态构建产物上线部署 |
+| V1.2 | 2026-12-25 | 界面调整 | 全站改为淡蓝色主题；「关于我」隐藏电话、邮箱更改为 fde_delivery@163.com；顶栏「联系我们」改为点击弹出微信二维码 |

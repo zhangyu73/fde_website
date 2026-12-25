@@ -118,10 +118,6 @@
                 <div class="ci-text"><span>邮箱</span><b>{{ profile.contact.email }}</b></div>
               </div>
               <div class="contact-item">
-                <div class="ci-icon"><el-icon><Phone /></el-icon></div>
-                <div class="ci-text"><span>电话</span><b>{{ profile.contact.phone }}</b></div>
-              </div>
-              <div class="contact-item">
                 <div class="ci-icon"><el-icon><ChatDotSquare /></el-icon></div>
                 <div class="ci-text"><span>微信</span><b>{{ profile.contact.wechat }}</b></div>
               </div>
@@ -174,8 +170,8 @@ onMounted(async () => {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(42, 58, 84, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(42, 58, 84, 0.22) 1px, transparent 1px);
+    linear-gradient(rgba(59, 110, 200, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 110, 200, 0.1) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
@@ -231,7 +227,7 @@ onMounted(async () => {
   font-size: 42px;
   color: #fff;
   margin: 0 auto 22px;
-  box-shadow: 0 8px 28px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.28);
 }
 
 .intro-brand {
@@ -345,8 +341,8 @@ onMounted(async () => {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -381,8 +377,8 @@ onMounted(async () => {
   width: 54px;
   height: 54px;
   border-radius: 14px;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -407,8 +403,9 @@ onMounted(async () => {
 .contact-box {
   position: relative;
   border-radius: 24px;
-  background: linear-gradient(135deg, #12203a 0%, #0c1526 100%);
+  background: linear-gradient(135deg, #eaf2ff 0%, #ffffff 100%);
   border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -418,7 +415,7 @@ onMounted(async () => {
   left: 20%;
   width: 560px;
   height: 400px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.16), transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12), transparent 65%);
   pointer-events: none;
 }
 
@@ -465,7 +462,7 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(37, 99, 235, 0.03);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 14px 16px;
@@ -475,7 +472,7 @@ onMounted(async () => {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(6, 182, 212, 0.1);
+  background: rgba(37, 99, 235, 0.09);
   display: flex;
   align-items: center;
   justify-content: center;

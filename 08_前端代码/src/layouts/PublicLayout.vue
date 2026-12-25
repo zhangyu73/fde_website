@@ -23,19 +23,35 @@
           >
             {{ item.label }}
           </router-link>
+          <button class="nav-link qr-mobile" @click="openQr">联系我们</button>
         </nav>
 
         <div class="nav-right">
-          <router-link to="/about" class="btn btn-primary nav-cta">
+          <button class="btn btn-primary nav-cta" @click="openQr">
             <el-icon><ChatDotRound /></el-icon>
             联系我们
-          </router-link>
+          </button>
           <button class="hamburger" @click="menuOpen = !menuOpen" aria-label="菜单">
             <el-icon><Fold v-if="menuOpen" /><Menu v-else /></el-icon>
           </button>
         </div>
       </div>
     </header>
+
+    <!-- 微信二维码 -->
+    <transition name="qr-fade">
+      <div v-if="qrOpen" class="qr-mask" @click.self="qrOpen = false">
+        <div class="qr-card">
+          <button class="qr-close" @click="qrOpen = false" aria-label="关闭">
+            <el-icon><Close /></el-icon>
+          </button>
+          <h3 class="qr-title">微信扫码联系我</h3>
+          <p class="qr-sub">添加微信，聊聊您的大屏 / 物联网 / 场景升级需求</p>
+          <img class="qr-img" :src="qrImage" alt="微信二维码" />
+          <p class="qr-tip">扫二维码，添加我为朋友</p>
+        </div>
+      </div>
+    </transition>
 
     <!-- 内容 -->
     <main class="layout-main">
@@ -68,10 +84,12 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
+import qrImage from '../assets/wechat-qr.jpg'
 
 const route = useRoute()
 const scrolled = ref(false)
 const menuOpen = ref(false)
+const qrOpen = ref(false)
 const year = new Date().getFullYear()
 
 const navItems = [
@@ -88,6 +106,11 @@ function isActive(path) {
 
 function onScroll() {
   scrolled.value = window.scrollY > 20
+}
+
+function openQr() {
+  menuOpen.value = false
+  qrOpen.value = true
 }
 
 onMounted(() => window.addEventListener('scroll', onScroll))
@@ -111,9 +134,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .navbar.scrolled {
-  background: rgba(8, 12, 22, 0.82);
+  background: rgba(247, 251, 255, 0.88);
   backdrop-filter: blur(16px);
   border-bottom-color: var(--border-color);
+  box-shadow: 0 4px 18px rgba(24, 62, 120, 0.06);
 }
 
 .navbar-inner {
@@ -139,7 +163,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   justify-content: center;
   font-size: 22px;
   color: #fff;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
 }
 
 .brand-logo.small {
@@ -184,16 +208,25 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   border-radius: 8px;
   transition: all 0.2s;
   font-weight: 500;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(37, 99, 235, 0.07);
 }
 
 .nav-link.active {
-  color: var(--accent-cyan);
-  background: rgba(6, 182, 212, 0.1);
+  color: var(--accent-blue);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.qr-mobile {
+  display: none;
+  text-align: left;
 }
 
 .nav-right {
@@ -272,7 +305,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .footer-links a:hover {
-  color: var(--accent-cyan);
+  color: var(--accent-blue);
 }
 
 .footer-copy {
@@ -281,6 +314,93 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   padding-top: 18px;
   border-top: 1px solid var(--border-color);
   width: 100%;
+}
+
+/* 微信二维码弹窗 */
+.qr-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(16, 38, 72, 0.35);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.qr-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 26px 24px 22px;
+  text-align: center;
+  box-shadow: 0 18px 46px rgba(24, 62, 120, 0.18);
+}
+
+.qr-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.qr-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.qr-img {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: block;
+  margin: 0 auto;
+}
+
+.qr-tip {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+.qr-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+
+.qr-close:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--accent-red);
+}
+
+.qr-fade-enter-active,
+.qr-fade-leave-active {
+  transition: opacity 0.25s;
+}
+
+.qr-fade-enter-from,
+.qr-fade-leave-to {
+  opacity: 0;
 }
 
 /* 移动端 */
@@ -293,12 +413,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     flex-direction: column;
     gap: 4px;
     padding: 16px 22px;
-    background: rgba(8, 12, 22, 0.96);
+    background: rgba(247, 251, 255, 0.98);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border-color);
     transform: translateY(-140%);
     transition: transform 0.3s;
     z-index: 90;
+    box-shadow: 0 12px 28px rgba(24, 62, 120, 0.1);
   }
 
   .nav-menu.open {
@@ -307,6 +428,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
   .hamburger {
     display: flex;
+  }
+
+  .qr-mobile {
+    display: block;
+    width: 100%;
+    font-size: 15px;
   }
 
   .nav-cta {

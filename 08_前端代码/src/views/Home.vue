@@ -239,8 +239,8 @@ onMounted(async () => {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(42, 58, 84, 0.25) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(42, 58, 84, 0.25) 1px, transparent 1px);
+    linear-gradient(rgba(59, 110, 200, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 110, 200, 0.1) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
@@ -265,7 +265,7 @@ onMounted(async () => {
   padding: 7px 16px;
   border: 1px solid var(--border-color);
   border-radius: 999px;
-  background: rgba(6, 182, 212, 0.06);
+  background: rgba(37, 99, 235, 0.07);
   margin-bottom: 26px;
 }
 
@@ -345,11 +345,11 @@ onMounted(async () => {
 }
 
 .dash-preview {
-  background: linear-gradient(160deg, #16203a 0%, #0e1626 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f2f8ff 100%);
   border: 1px solid var(--border-color);
   border-radius: 18px;
   padding: 22px;
-  box-shadow: var(--shadow-card), 0 0 40px rgba(6, 182, 212, 0.08);
+  box-shadow: var(--shadow-card), 0 12px 38px rgba(37, 99, 235, 0.1);
   position: relative;
   z-index: 2;
 }
@@ -383,7 +383,7 @@ onMounted(async () => {
   letter-spacing: 2px;
   color: var(--accent-cyan);
   padding: 2px 8px;
-  border: 1px solid rgba(6, 182, 212, 0.3);
+  border: 1px solid rgba(37, 99, 235, 0.2);
   border-radius: 4px;
 }
 
@@ -395,7 +395,7 @@ onMounted(async () => {
 }
 
 .kpi {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(37, 99, 235, 0.04);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 12px;
@@ -425,7 +425,7 @@ onMounted(async () => {
   gap: 8px;
   height: 110px;
   padding: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(37, 99, 235, 0.04);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   margin-bottom: 16px;
@@ -434,7 +434,7 @@ onMounted(async () => {
 .dash-chart .bar {
   flex: 1;
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, var(--accent-cyan), rgba(6, 182, 212, 0.15));
+  background: linear-gradient(180deg, var(--accent-cyan), rgba(14, 165, 233, 0.25));
   animation: growUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: bottom;
 }
@@ -542,7 +542,7 @@ onMounted(async () => {
   right: 18px;
   font-size: 26px;
   font-weight: 800;
-  color: rgba(6, 182, 212, 0.12);
+  color: rgba(37, 99, 235, 0.14);
   font-family: 'Courier New', monospace;
 }
 
@@ -550,8 +550,8 @@ onMounted(async () => {
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -606,7 +606,7 @@ onMounted(async () => {
 .service-no {
   font-size: 32px;
   font-weight: 800;
-  color: rgba(147, 163, 189, 0.12);
+  color: rgba(37, 99, 235, 0.12);
   font-family: 'Courier New', monospace;
 }
 
@@ -641,7 +641,7 @@ onMounted(async () => {
   font-size: 12px;
   padding: 5px 12px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(37, 99, 235, 0.05);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
 }
@@ -717,8 +717,9 @@ onMounted(async () => {
   text-align: center;
   padding: 70px 30px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #12203a 0%, #0c1526 100%);
+  background: linear-gradient(135deg, #eaf2ff 0%, #ffffff 100%);
   border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -729,7 +730,7 @@ onMounted(async () => {
   transform: translateX(-50%);
   width: 600px;
   height: 400px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.13), transparent 65%);
   pointer-events: none;
 }
 

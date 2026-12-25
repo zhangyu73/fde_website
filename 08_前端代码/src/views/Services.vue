@@ -165,8 +165,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(42, 58, 84, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(42, 58, 84, 0.22) 1px, transparent 1px);
+    linear-gradient(rgba(59, 110, 200, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 110, 200, 0.1) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
@@ -227,13 +227,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .anchor-btn:hover {
   color: var(--text-primary);
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(37, 99, 235, 0.07);
 }
 
 .anchor-btn.active {
   color: #fff;
   background: var(--gradient-main);
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
 }
 
 /* 板块 */
@@ -278,9 +278,9 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   font-size: 12px;
   padding: 3px 12px;
   border-radius: 999px;
-  background: rgba(6, 182, 212, 0.12);
-  color: var(--accent-cyan);
-  border: 1px solid rgba(6, 182, 212, 0.25);
+  background: rgba(37, 99, 235, 0.09);
+  color: var(--accent-blue);
+  border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 .group-subtitle {
@@ -333,7 +333,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .item-index {
   font-size: 24px;
   font-weight: 800;
-  color: rgba(147, 163, 189, 0.12);
+  color: rgba(37, 99, 235, 0.12);
   font-family: 'Courier New', monospace;
 }
 
@@ -361,8 +361,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   font-size: 11px;
   padding: 3px 9px;
   border-radius: 6px;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.18);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
   color: var(--accent-blue);
 }
 
@@ -374,8 +374,9 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   text-align: center;
   padding: 66px 30px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #12203a 0%, #0c1526 100%);
+  background: linear-gradient(135deg, #eaf2ff 0%, #ffffff 100%);
   border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -386,7 +387,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   transform: translateX(-50%);
   width: 600px;
   height: 400px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.16), transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.13), transparent 65%);
   pointer-events: none;
 }
 

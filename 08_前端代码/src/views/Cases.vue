@@ -248,8 +248,8 @@ onMounted(async () => {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(42, 58, 84, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(42, 58, 84, 0.22) 1px, transparent 1px);
+    linear-gradient(rgba(59, 110, 200, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 110, 200, 0.1) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at 50% 30%, #000, transparent 72%);
@@ -364,13 +364,13 @@ onMounted(async () => {
 }
 
 .industry-item:hover {
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(37, 99, 235, 0.07);
   color: var(--text-primary);
 }
 
 .industry-item.active {
-  background: rgba(6, 182, 212, 0.12);
-  color: var(--accent-cyan);
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent-blue);
   font-weight: 600;
 }
 
@@ -380,13 +380,13 @@ onMounted(async () => {
   font-size: 12px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(37, 99, 235, 0.07);
   color: var(--text-muted);
 }
 
 .industry-item.active .ind-count {
-  background: rgba(6, 182, 212, 0.2);
-  color: var(--accent-cyan);
+  background: rgba(37, 99, 235, 0.16);
+  color: var(--accent-blue);
 }
 
 .ind-caret { font-size: 13px; opacity: 0.6; }
@@ -407,11 +407,11 @@ onMounted(async () => {
   transition: all 0.2s;
 }
 
-.sub-item:hover { color: var(--text-primary); background: rgba(59, 130, 246, 0.06); }
+.sub-item:hover { color: var(--text-primary); background: rgba(37, 99, 235, 0.05); }
 
 .sub-item.active {
-  color: var(--accent-cyan);
-  background: rgba(6, 182, 212, 0.1);
+  color: var(--accent-blue);
+  background: rgba(37, 99, 235, 0.08);
   font-weight: 600;
 }
 
@@ -456,7 +456,7 @@ onMounted(async () => {
   width: 180px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(37, 99, 235, 0.08);
   overflow: hidden;
 }
 
@@ -465,7 +465,7 @@ onMounted(async () => {
   border-radius: 999px;
   background: var(--gradient-cyan);
   transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.32);
 }
 
 .lp-text { font-size: 12px; color: var(--text-secondary); }
@@ -490,9 +490,9 @@ onMounted(async () => {
 
 /* 点亮态 */
 .case-card.lit {
-  border-color: rgba(6, 182, 212, 0.3);
-  background: linear-gradient(155deg, #14243a 0%, #101a2c 100%);
-  box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.06), 0 6px 22px rgba(6, 182, 212, 0.08);
+  border-color: rgba(37, 99, 235, 0.25);
+  background: linear-gradient(155deg, #f4f9ff 0%, #ffffff 100%);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.05), 0 6px 20px rgba(37, 99, 235, 0.08);
 }
 
 .case-card.lit .case-glow-line {
@@ -507,8 +507,8 @@ onMounted(async () => {
 
 .case-card.lit:hover {
   transform: translateY(-5px);
-  border-color: rgba(6, 182, 212, 0.6);
-  box-shadow: 0 0 26px rgba(6, 182, 212, 0.28), 0 10px 30px rgba(0, 0, 0, 0.4);
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 26px rgba(37, 99, 235, 0.18), 0 12px 28px rgba(24, 62, 120, 0.14);
 }
 
 /* 未点亮态 */
@@ -599,9 +599,9 @@ onMounted(async () => {
   font-size: 10.5px;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(6, 182, 212, 0.08);
-  border: 1px solid rgba(6, 182, 212, 0.16);
-  color: var(--accent-cyan);
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  color: var(--accent-blue);
 }
 
 .empty-state {
@@ -616,7 +616,7 @@ onMounted(async () => {
 .case-modal-mask {
   position: fixed;
   inset: 0;
-  background: rgba(4, 8, 16, 0.72);
+  background: rgba(16, 38, 72, 0.35);
   backdrop-filter: blur(6px);
   z-index: 1000;
   display: flex;
@@ -629,11 +629,11 @@ onMounted(async () => {
   position: relative;
   width: 100%;
   max-width: 520px;
-  background: linear-gradient(160deg, #16233c 0%, #0e1626 100%);
-  border: 1px solid rgba(6, 182, 212, 0.3);
+  background: linear-gradient(160deg, #ffffff 0%, #f7fbff 100%);
+  border: 1px solid rgba(37, 99, 235, 0.2);
   border-radius: 20px;
   padding: 34px 30px 30px;
-  box-shadow: 0 0 50px rgba(6, 182, 212, 0.18), var(--shadow-card);
+  box-shadow: 0 24px 60px rgba(24, 62, 120, 0.2);
   max-height: 86vh;
   overflow-y: auto;
 }
@@ -645,7 +645,7 @@ onMounted(async () => {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(37, 99, 235, 0.06);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   cursor: pointer;

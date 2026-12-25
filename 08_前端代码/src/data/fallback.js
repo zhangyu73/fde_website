@@ -70,7 +70,7 @@ export const fallbackProfile = {
     { key: '部署', name: '上线部署', desc: '容器化部署、数据迁移、灰度验证，确保平稳切换与业务连续性。' },
     { key: '运维', name: '持续运维', desc: '监控告警、性能优化、版本迭代，长期陪伴业务持续升级。' }
   ],
-  contact: { email: 'fde@example.com', phone: '138-0000-0000', wechat: 'FDE_Delivery', location: '中国 · 华东' }
+  contact: { email: 'fde_delivery@163.com', phone: '', wechat: 'FDE_Delivery', location: '中国 · 华东' }
 }
 
 // 45 条案例（与 SQL 一致）

@@ -19,6 +19,6 @@ public class OpenApiConfig {
                         .title("FDE 服务个人网站 API")
                         .version("1.0.0")
                         .description("FDE 企业服务个人品牌站 - 大屏设计与部署 / 工业物联网平台 / 场景升级服务 内容接口")
-                        .contact(new Contact().name("FDE").email("fde@example.com")));
+                        .contact(new Contact().name("FDE").email("fde_delivery@163.com")));
     }
 }
