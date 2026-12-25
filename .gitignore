@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+.m2/
+
+# 日志与临时文件
+*.log
+logs/
+*.tmp
+
+# 环境变量与本地配置（含数据库账号等敏感信息）
+.env
+.env.*
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 部署工作文件
+*.zip
