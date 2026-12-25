@@ -4,7 +4,7 @@
 
 | 项目信息 | 内容 |
 |---|---|
-| 在线地址 | https://37rojm0iml9v5wolygp.traesite.cn |
+| 在线地址 | https://fde-delivery.traesite.cn |
 | 前端访问（本地） | http://localhost:5176 |
 | 后端接口（本地） | http://localhost:8083 |
 | 当前版本 | V1.0 |
